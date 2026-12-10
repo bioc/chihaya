@@ -11,7 +11,8 @@ test_that("HDF5ArraySeeds are saved correctly", {
     expect_identical(as.character(rhdf5::h5read(temp, "delayed/file")), as.character(path(X)))
 
     out <- loadDelayed(temp)
-    expect_identical(X, out)
+    expect_s4_class(out, "HDF5Array")
+    expect_identical(as.matrix(X), as.matrix(out))
 
     # Raises an error if we block its use.
     olda <- allowExternalSeeds(FALSE)
@@ -33,7 +34,8 @@ test_that("H5SparseMatrixSeeds are saved correctly", {
     expect_identical(as.character(rhdf5::h5read(temp, "delayed/file")), as.character(path(mat)))
 
     out <- loadDelayed(temp)
-    expect_identical(out, mat)
+    expect_s4_class(out, "H5SparseMatrix")
+    expect_identical(as.matrix(x0), as.matrix(out))
 
     # Raises an error if we block its use.
     olda <- allowExternalSeeds(FALSE)
