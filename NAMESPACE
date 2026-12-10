@@ -15,30 +15,39 @@ export(saveDelayedObject)
 export(validate)
 exportMethods(saveDelayedObject)
 import(DelayedArray)
+import(S4Arrays)
 import(methods)
 importClassesFrom(HDF5Array,H5SparseMatrix)
 importClassesFrom(HDF5Array,HDF5ArraySeed)
 importClassesFrom(Matrix,CsparseMatrix)
 importClassesFrom(Matrix,Matrix)
-importFrom(DelayedArray,DelayedArray)
-importFrom(DelayedArray,type)
-importFrom(HDF5Array,H5SparseMatrix)
-importFrom(HDF5Array,HDF5Array)
-importFrom(HDF5Array,writeHDF5Array)
-importFrom(Matrix,sparseMatrix)
-importFrom(Matrix,t)
+importFrom(DelayedArray,
+  DelayedArray,
+  type
+)
+importFrom(HDF5Array,
+  H5SparseMatrix,
+  HDF5Array,
+  writeHDF5Array
+)
+importFrom(Matrix,
+  sparseMatrix,
+  t
+)
 importFrom(Rcpp,sourceCpp)
-importFrom(rhdf5,H5Dclose)
-importFrom(rhdf5,H5Dopen)
-importFrom(rhdf5,H5Fclose)
-importFrom(rhdf5,H5Fopen)
-importFrom(rhdf5,H5Gclose)
-importFrom(rhdf5,H5Gopen)
-importFrom(rhdf5,h5createDataset)
-importFrom(rhdf5,h5createFile)
-importFrom(rhdf5,h5createGroup)
-importFrom(rhdf5,h5read)
-importFrom(rhdf5,h5readAttributes)
-importFrom(rhdf5,h5write)
-importFrom(rhdf5,h5writeAttribute)
+importFrom(rhdf5,
+  H5Dclose,
+  H5Dopen,
+  H5Fclose,
+  H5Fopen,
+  H5Gclose,
+  H5Gopen,
+  h5createDataset,
+  h5createFile,
+  h5createGroup,
+  h5read,
+  h5readAttributes,
+  h5write,
+  h5writeAttribute
+)
 useDynLib(chihaya, .registration=TRUE)

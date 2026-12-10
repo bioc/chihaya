@@ -32,6 +32,7 @@ setMethod("saveDelayedObject", "DelayedAbind", function(x, file, name) {
 })
 
 #' @import DelayedArray
+#' @import S4Arrays
 #' @importFrom rhdf5 h5read
 .load_delayed_combine <- function(file, name, contents) {
     along <- h5read(file, file.path(name, "along"), drop=TRUE)
